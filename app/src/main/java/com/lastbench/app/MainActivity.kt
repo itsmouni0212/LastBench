@@ -50,7 +50,7 @@ class MainActivity : AppCompatActivity() {
 
     private var capturedFile: File? = null
 
-    private val backendUrl = "http://127.0.0.1:8000/ocr"
+    private val backendUrl = "https://lastbench-f4ev.onrender.com/ocr"
 
     private val cameraLauncher =
         registerForActivityResult(ActivityResultContracts.TakePicture()) { success ->
@@ -677,6 +677,7 @@ class MainActivity : AppCompatActivity() {
         super.onDestroy()
     }
 }
+
 
 
 
