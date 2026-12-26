@@ -18,11 +18,20 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = file(providers.gradleProperty("LASTBENCH_STORE_FILE").get())
+            storePassword = providers.gradleProperty("LASTBENCH_STORE_PASSWORD").get()
+            keyAlias = providers.gradleProperty("LASTBENCH_KEY_ALIAS").get()
+            keyPassword = providers.gradleProperty("LASTBENCH_KEY_PASSWORD").get()
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("release")
             optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                enable = false
             }
         }
     }
@@ -41,3 +50,5 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 }
+
+
