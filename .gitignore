@@ -1,3 +1,42 @@
-__pycache__/
-*.pyc
+﻿# Secrets and local configuration
 .env
+.env.*
+!.env.example
+local.properties
+*.jks
+*.keystore
+keystore.properties
+secrets.properties
+
+# Android / Gradle
+.gradle/
+.idea/
+build/
+**/build/
+.externalNativeBuild/
+.cxx/
+captures/
+*.iml
+
+# Local backups
+*_backup.kt
+*_before_redesign.kt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs
+*.log
+
+# Experimental images and videos
+*.png
+*.jpg
+*.jpeg
+*.mp4
+
+# Python test outputs
+ocr_result.txt
+ocr_comparison.txt
